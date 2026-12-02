@@ -1,0 +1,147 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>skill 不用背，問一句它就排好</title><meta name="claude:viewport-fit-sides" content="cover"><meta name="packet-version" content="v2｜2026-11-30｜我們實際跑過（Mac，Claude Code）"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@300;500;700;900&family=IBM+Plex+Mono:wght@500&display=swap"><style>
+/* 版面：精裝手冊。墨綠封面配黃銅細線，內頁石色紙、明體標題、大號黃銅章節數字 */
+:root{--bg:#e8e6e1;--paper:#f7f6f2;--ink:#1d2421;--mut:#68706b;--line:#d9d5cc;--hair:#c9c2b2;
+--deep:#1f2d27;--on-deep:#ece6d8;--brass:#a8884f;--brass-ink:#7d6332;
+--warn-bg:#f3eadb;--warn:#9a5b22;--tip-bg:#e7ece6;--tip:#4c6b58;--code-bg:#1a2420;--code:#e3ded2;
+--display:"Noto Serif TC","Songti TC",serif;--body:"Noto Sans TC",-apple-system,"PingFang TC",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+--shadow:0 1px 2px #1d24210f,0 12px 32px -18px #1d242140}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1311;--paper:#161c19;--ink:#e6e1d6;--mut:#9a9f99;--line:#2a322e;--hair:#4a4636;
+--deep:#1b2722;--on-deep:#ece6d8;--brass:#c6a76b;--brass-ink:#d4b77d;--warn-bg:#2c2318;--warn:#d9a066;--tip-bg:#1a2620;--tip:#8fb39c;--code-bg:#0b0f0d;--code:#e3ded2;
+--shadow:0 1px 2px #0006,0 12px 32px -18px #000a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1311;--paper:#161c19;--ink:#e6e1d6;--mut:#9a9f99;--line:#2a322e;--hair:#4a4636;
+--deep:#1b2722;--on-deep:#ece6d8;--brass:#c6a76b;--brass-ink:#d4b77d;--warn-bg:#2c2318;--warn:#d9a066;--tip-bg:#1a2620;--tip:#8fb39c;--code-bg:#0b0f0d;--code:#e3ded2;
+--shadow:0 1px 2px #0006,0 12px 32px -18px #000a;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.85 var(--body);-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding-block:28px 72px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+.page{background:var(--paper);border-radius:3px;padding:52px 56px 48px;box-shadow:var(--shadow);min-width:0}
+/* 封面 */
+.cover{background:var(--deep);color:var(--on-deep);padding:20px;position:relative}
+.frame{border:1px solid var(--brass);padding:40px 38px 30px;position:relative}
+.frame::after{content:"";position:absolute;inset:5px;border:1px solid color-mix(in srgb,var(--brass) 45%,transparent);pointer-events:none}
+.brand{display:flex;justify-content:space-between;gap:12px;font:500 11px/1 var(--mono);letter-spacing:.28em;color:var(--brass);text-transform:uppercase}
+.cover h1{font:900 clamp(30px,5.6vw,46px)/1.3 var(--display);margin:56px 0 14px;letter-spacing:.02em;word-break:keep-all;overflow-wrap:anywhere}
+.cover .sub{font-size:16px;line-height:1.8;color:color-mix(in srgb,var(--on-deep) 78%,transparent);margin:0;max-width:34em}
+.rule{display:flex;align-items:center;gap:12px;margin:40px 0 6px;font:500 11px var(--mono);letter-spacing:.28em;color:var(--brass)}
+.rule::after{content:"";flex:1;height:1px;background:var(--brass);opacity:.6}
+.gets{list-style:none;padding:0;margin:0 0 30px}
+.gets li{display:grid;grid-template-columns:2.6em 1fr;align-items:baseline;padding:13px 0;border-bottom:1px solid color-mix(in srgb,var(--brass) 35%,transparent);font:700 17px/1.5 var(--display);letter-spacing:.02em}
+.gets b{font:500 12px var(--mono);color:var(--brass);letter-spacing:.1em}
+.route{font-size:13.5px;color:color-mix(in srgb,var(--on-deep) 70%,transparent);margin:0 0 26px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px;font:500 11.5px/1.6 var(--mono);letter-spacing:.06em;color:color-mix(in srgb,var(--on-deep) 62%,transparent);padding-top:16px;border-top:1px solid color-mix(in srgb,var(--brass) 35%,transparent)}
+.meta .kw{color:var(--brass)}
+/* 章節 */
+.head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 22px;align-items:end;padding-bottom:22px;margin-bottom:26px;border-bottom:1px solid var(--hair)}
+.num{grid-row:span 2;font:300 64px/0.9 var(--display);color:var(--brass);font-variant-numeric:lining-nums}
+.label{font:500 11.5px var(--mono);letter-spacing:.24em;color:var(--brass-ink)}
+h2{font:900 26px/1.4 var(--display);margin:0;letter-spacing:.02em;word-break:keep-all;overflow-wrap:anywhere}
+h3{font:700 18px/1.5 var(--display);margin:34px 0 10px;letter-spacing:.02em}
+p,li{max-width:38em}
+p{margin:0 0 14px}
+strong{font-weight:700;color:var(--ink);background:linear-gradient(transparent 62%,color-mix(in srgb,var(--brass) 26%,transparent) 0)}
+.dl{display:inline-block;margin:6px 0;padding:12px 20px;border-radius:10px;background:var(--brass-ink);color:var(--paper,#fff)!important;text-decoration:none;font-weight:700;word-break:normal}
+a{color:var(--brass-ink);text-decoration-thickness:1px;text-underline-offset:3px;word-break:break-all}
+a:focus-visible,.cp:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+code{font:.86em var(--mono);background:color-mix(in srgb,var(--brass) 12%,transparent);padding:1px 6px;border-radius:2px;word-break:break-all}
+ul,ol{padding-left:1.4em}
+li{margin:4px 0}
+ol li::marker{font:500 .85em var(--mono);color:var(--brass-ink)}
+ul li::marker{color:var(--brass)}
+.code,.ai{position:relative;margin:18px 0;min-width:0}
+.code pre{background:var(--code-bg);color:var(--code);padding:20px 22px;border-radius:2px;overflow-x:auto;font:13px/1.7 var(--mono);margin:0}
+.ai{border-top:1px solid var(--brass);border-bottom:1px solid var(--brass);padding:34px 4px 18px;background:transparent}
+.ai::before{content:"直接跟 AI 說";position:absolute;top:12px;left:4px;font:500 11px var(--mono);color:var(--brass-ink);letter-spacing:.24em}
+.ai pre{margin:0;white-space:pre-wrap;font:500 16px/1.85 var(--display);color:var(--ink)}
+.cp{position:absolute;top:8px;right:6px;font:500 11px var(--mono);letter-spacing:.12em;border:1px solid var(--hair);background:var(--paper);color:var(--ink);border-radius:2px;padding:4px 12px;cursor:pointer}
+.cp:hover{border-color:var(--brass)}
+.code .cp{background:transparent;color:var(--code);border-color:#ffffff30;top:10px;right:10px}
+.box{padding:16px 20px;margin:18px 0;border-radius:2px}
+.box p{margin:4px 0}
+.warn{background:var(--warn-bg);box-shadow:inset 2px 0 var(--warn)}
+.tip{background:var(--tip-bg);box-shadow:inset 2px 0 var(--tip)}
+.test{background:transparent;border:1px dashed var(--brass);padding-top:34px;position:relative}
+.test::before{content:"我們的實測 · 待補";position:absolute;top:12px;left:20px;font:500 11px var(--mono);color:var(--brass-ink);letter-spacing:.24em}
+.test.done{border-style:solid}
+.test.done::before{content:"我們的實測"}
+.box img{display:block;margin:12px 0 4px;border:1px solid var(--hair)}
+.page img{cursor:zoom-in}
+.cap{display:block;font-size:12.5px;color:var(--mut);margin:0 0 6px}
+.zoom{position:fixed;inset:0;z-index:9;background:#000000e0;overflow:auto;padding:16px;cursor:zoom-out;display:flex}
+.zoom img{max-width:none;margin:auto;border-radius:2px}
+blockquote{margin:18px 0;padding:2px 0 2px 20px;border-left:1px solid var(--brass);color:var(--mut)}
+.tw{overflow-x:auto;margin:18px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.7}
+th,td{border-bottom:1px solid var(--line);padding:11px 12px;text-align:left;vertical-align:top}
+thead th{font:500 11px var(--mono);color:var(--brass-ink);letter-spacing:.18em;border-bottom:1px solid var(--ink)}
+td:first-child{font-weight:700}
+ul.check{list-style:none;padding-left:0}
+ul.check li{position:relative;padding-left:28px}
+ul.check li::before{content:"";position:absolute;left:0;top:.55em;width:14px;height:14px;border:1px solid var(--brass)}
+img{max-width:100%;border-radius:2px}
+.foot{text-align:center;color:var(--mut);font-size:12.5px;line-height:2;margin-top:18px;letter-spacing:.04em}
+.foot::before{content:"";display:block;width:40px;height:1px;background:var(--brass);margin:0 auto 18px}
+@media (max-width:640px){.page{padding:34px 22px 30px}.cover{padding:12px}.frame{padding:28px 20px 22px}.cover h1{margin-top:40px}.num{font-size:48px}h2{font-size:22px}}
+@media print{body{background:#fff;font-size:13.5px}.wrap{max-width:none;padding:0;display:block}.page{box-shadow:none;border-radius:0;margin:0;break-after:page;padding:30px 36px}
+.cp{display:none}.cover{min-height:96vh;display:flex}.frame{flex:1}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}@page{size:A4;margin:10mm}}
+</style></head><body><main class="wrap"><section class="page cover"><div class="frame"><div class="brand"><span>試了再說 · Package</span></div><h1>skill 不用背，問一句它就排好</h1><p class="sub">裝了一堆 skill 不知道叫哪個？三句照貼的問法，加上怎麼看你電腦裡到底裝了哪些</p><div class="rule">留言拿到的這份有</div><ul class='gets'><li><b>①</b>照貼就能問的提問句</li><li><b>②</b>我們的 skill 清單怎麼看：藏在哪幾個資料夾、哪些才算裝好能叫的</li></ul><p class="route">先講結論 → 準備 → ① 三句提問句＋點名寫法 → ② 清單怎麼看 → 卡住了怎麼辦</p><div class="meta"><span>5 分鐘看完｜問一句約 16 秒</span></div></div></section><section class="page"><div class="head"><div class="num">01</div><div class="label">先講結論</div><h2>不用記 skill 名字，問它一句就照順序排好</h2></div><div class="box tip"><p>💡 <strong>說你要做什麼，叫它「按做的順序排」。漏掉的再叫它整台電腦搜一次。找到之後，第一句叫它的名字，它才會用。</strong></p></div>
+<p>先翻一個字：<strong>skill</strong> 是裝進 Claude 的一份說明檔，教它怎麼做某一件事（寫腳本、排輪播、做網頁）。裝得越多，越不知道要叫哪一個。</p>
+<h3>問一句真的有用嗎？</h3>
+<ul><li><strong>有，我們那次 16 秒就排好</strong>：我們這台能叫的 skill 大約 190 個，問「我要設計一張 IG 輪播，有哪些 skills 可以用，按做的順序排」，16 秒列出 5 個主要的，順序是寫腳本 → 排每一張 → 挑特效 → 做成圖。我們回頭把整台電腦搜一遍對答案，這題沒有明顯漏掉。</li><li><strong>但它主要看「這次對話一開始載入的清單」</strong>：換問剪短影音，它漏了 8 個放在比較深的資料夾裡的剪片 skill。追問一句「整台電腦搜一次」，約 1 分 21 秒，8 個全部找回來。</li><li><strong>裝了不等於會用</strong>：我們另外測過，只說「幫我做官網」，兩個裝好的設計 skill 都沒被叫出來；第一句寫「請用 ○○ 這個 skill 來做。」它才真的照那份說明做。</li></ul>
+<h3>我要做哪幾件事？</h3>
+<ol><li><strong>照貼第一句</strong>，把「___」換成你要做的事。看它列出來的名字和順序。</li><li><strong>照貼第二句追問</strong>，叫它整台電腦搜一次，看有沒有漏掉的。</li><li><strong>挑好之後，下一則訊息第一句點名</strong>：「請用 ○○ 這個 skill 來做。」三句和點名寫法都在「①」那章。</li></ol>
+<h3>我們踩到的坑</h3>
+<ul><li><strong>深一層資料夾裡的 skill，它一開始看不到</strong>：我們剪片用的 8 個 skill 放在某個部門資料夾底下，從最外層資料夾開 Claude，它的清單裡根本沒有它們。</li><li><strong>全電腦搜會撈出一堆「不能用的」</strong>：我們搜出 2,636 個 SKILL.md（skill 的說明檔），一大半是下載來研究、沒安裝的別人的專案。要叫它篩掉，不要拿來用。</li></ul>
+<div class="box warn"><p>⚠️ 最容易踩的坑：以為它列出來的就是全部。第一句的答案只看它當下看得到的；放在子資料夾的那批，要追問第二句才會出來。詳細在「①」第 2 句。</p></div></section><section class="page"><div class="head"><div class="num">02</div><div class="label">準備</div><h2>開始前先打勾</h2></div><ul class="check"><li><strong>Claude Code</strong>：可以在電腦上讀你資料夾的 Claude。用 Claude 桌面版的 <strong>Code</strong> 分頁，或在終端機打 <code>claude</code> 都可以。我們的測試是在 Mac 上的 Claude Code 跑的。</li><li><strong>付費方案</strong>：官方說 Claude Code 要 Pro、Max、Team、Enterprise 等付費帳號，免費的 claude.ai 方案不能用（<a href="https://code.claude.com/docs/en/setup" target="_blank" rel="noopener">官方說明</a>）。</li><li><strong>你平常工作的那個資料夾</strong>：從哪個資料夾開 Claude，會影響它看得到哪些 skill（「②」那章講為什麼）。先從你最常用的那個資料夾開。</li><li><strong>你已經裝過一些 skill</strong>：一個都沒裝的話，它會老實說沒有，這份就先收著。</li></ul>
+<h3>第一次開資料夾會跳出詢問</h3>
+<p>Claude Code 第一次打開某個資料夾，會問你要不要信任這個資料夾。是你自己的資料夾就選同意，它才讀得到裡面的設定和 skill。</p>
+<h3>用 Windows 也可以嗎？</h3>
+<p>官方說 Claude Code 支援 Windows 10（1809 版）以上，可以直接裝在 Windows，也可以裝在 WSL（Windows 裡的 Linux 環境）。官方說的 Windows 安裝指令（在 PowerShell 貼上）：</p>
+<div class="code"><button class="cp">複製</button><pre>irm https://claude.ai/install.ps1 | iex</pre></div>
+<p>裝好後開一個新的視窗，打 <code>claude --version</code>，看到版本號就是裝好了（<a href="https://code.claude.com/docs/en/setup" target="_blank" rel="noopener">官方安裝說明</a>）。不想用終端機的，官方也有 Windows 版的桌面 App。</p>
+<ul><li>官方說：Windows 上的 <code>~/.claude</code> 指的是 <code>%USERPROFILE%\.claude</code>（<a href="https://code.claude.com/docs/en/settings" target="_blank" rel="noopener">官方設定說明</a>）。下面寫 <code>~/.claude</code> 的地方，Windows 就是這個位置。</li><li>我們用的是 Mac，Windows 這段照官方文件整理，還沒自己試過，照做前請先小心確認。</li></ul></section><section class="page"><div class="head"><div class="num">03</div><div class="label">① 照貼就能問的提問句</div><h2>三句照順序問，找到再點名</h2></div><p>在 Claude Code 開一個新對話（從你平常工作的資料夾開），照順序貼。</p>
+<h3>第 1 句：找出來、照順序排</h3>
+<div class="ai"><button class="cp">複製</button><pre>我現在要 ___，請幫我找出我電腦裡有哪些 skills 可以用，每個說它幫得上哪一步，按做的順序排。</pre></div>
+<ul><li>「___」換成你要做的事，例如「設計一張 IG 輪播貼文」「剪一支短影音，加字幕和特效」「寫一篇部落格文章」。</li><li><strong>重點是後半句</strong>：「每個說它幫得上哪一步」讓它不是只丟名字，「按做的順序排」讓你知道先叫誰、後叫誰。</li><li>我們實際問的原句是：「我現在要設計一張 IG 輪播貼文，請幫我找出我電腦裡有哪些 skills 可以用，每個說它幫得上哪一步，按做的順序排。」16 秒回了這份清單（這是我們電腦的結果，你的會不一樣）：</li></ul>
+<div class='tw'><table><thead><tr><th>順序</th><th>skill 名字</th><th>它說幫得上哪一步</th></tr></thead><tbody><tr><td>1</td><td>viral-reel-script</td><td>先定題目和鉤子，寫腳本和文案</td></tr><tr><td>2</td><td>carousel-post</td><td>排每一張要講什麼（主力）</td></tr><tr><td>3</td><td>effect-cards</td><td>挑特效和風格</td></tr><tr><td>4</td><td>fx-lab</td><td>現成的特效都不合適，自己做一個</td></tr><tr><td>5</td><td>carousel-motion-posts</td><td>做成圖和動畫</td></tr></tbody></table></div>
+<p>它另外列了 2 個標「選用」的（Canva 改尺寸、做完檢查版面），最後還補一句「最少只要 2 → 5 兩個」。</p>
+<ul><li><strong>怎麼確認成功</strong>：它回一份有編號的清單，每一項有名字＋一句它幫哪一步。</li><li><strong>卡住怎麼辦</strong>：它說「沒有找到相關的 skill」，先確認你是從平常工作的資料夾開的對話；還是沒有，直接問第 2 句。</li></ul>
+<h3>第 2 句：追問整台電腦搜一次（漏掉的靠這句找回來）</h3>
+<div class="ai"><button class="cp">複製</button><pre>你再把整台電腦的 SKILL.md 全部搜一次，包含子資料夾和 plugin，看看剛剛有沒有漏掉的。</pre></div>
+<ul><li><strong>為什麼要問這句</strong>：我們問剪短影音那題，第一句 12 秒就答完，可是放在子資料夾裡的 8 個剪片 skill 一個都沒列。追問這句，它真的去整台電腦搜，約 1 分 21 秒，8 個全部找回來，而且正好是那題最該用的那批。</li><li><strong>它會花比較久</strong>：要掃整台電腦，我們那次光搜就跑了約 42 秒。</li><li><strong>它可能會先問你</strong>：要在你電腦上跑搜尋指令時，Claude Code 會先跳出詢問。這是只讀、不改檔案的搜尋，看清楚它要跑的是搜尋再按允許。</li><li><strong>怎麼確認成功</strong>：它回一份「剛剛漏掉的」清單，並說每個在哪個資料夾。</li></ul>
+<div class="box warn"><p>⚠️ 搜出來的不一定能用。我們全電腦搜到 2,636 個 SKILL.md，一大半是下載來研究、沒安裝的別人的專案。它那次有自己提醒：那些是下載來研究的外部專案，沒經過檢查前不要拿來用。沒提醒的話，你補一句：「只留我裝好、能叫的，下載來還沒裝的不要算。」</p></div>
+<h3>第 3 句：收尾，只挑兩個</h3>
+<div class="ai"><button class="cp">複製</button><pre>如果只能用兩個，用哪兩個？</pre></div>
+<ul><li>清單太長時用這句，逼它挑最重要的。我們問輪播那題，它自己就先講了「最少只要 2 → 5 兩個」（排每一張＋做成圖）。</li></ul>
+<h3>找到之後：第一句叫它的名字</h3>
+<p><strong>光是裝著，它不一定會用。</strong> 我們另外測過兩個做網頁的設計 skill：只說「幫我做一頁式官網」，兩個都沒被叫出來，做出來的版面跟沒裝 skill 的那版很像（置中標題、圓角卡片）；第一句改成點名，它才去讀那份 skill 的規則，版面才換了一個樣子。</p>
+<p>點名寫法，放在你要它做的事的<strong>第一行</strong>：</p>
+<div class="ai"><button class="cp">複製</button><pre>請用 ___ 這個 skill 來做。</pre></div>
+<ul><li>「___」換成第 1 句清單裡的名字，例如「請用 carousel-post 這個 skill 來做。」，下一行再接你要它做的事。</li><li>官方說的另一種叫法：在訊息<strong>最前面</strong>打 <code>/</code> 加 skill 名字（例如 <code>/carousel-post</code>），會直接執行那個 skill。寫在句子中間不會馬上執行，官方說 Claude 會看你的意思再決定用不用；想確定它用，就放最前面（<a href="https://code.claude.com/docs/en/skills" target="_blank" rel="noopener">官方 skills 說明</a>）。</li><li>官方說：skill 的名字就是它資料夾的名字，除非說明檔裡另外寫了 <code>name</code>。</li><li><strong>怎麼確認成功</strong>：它回覆時會說它讀了那個 skill，或照那個 skill 的步驟走（例如先問你問題、先給你看大綱）。</li></ul></section><section class="page"><div class="head"><div class="num">04</div><div class="label">② 我們的 skill 清單怎麼看</div><h2>藏在哪幾個資料夾、哪些才算裝好能叫的</h2></div><div class="box tip"><p>💡 <strong>一個 skill ＝ 一個資料夾，裡面一定有一個 <code>SKILL.md</code>。</strong> 所以「數 SKILL.md」就是在數 skill，但要扣掉副本、垃圾桶、下載來沒裝的。</p></div>
+<h3>官方說 skill 會放在這幾個地方</h3>
+<div class='tw'><table><thead><tr><th>放在哪</th><th>位置</th><th>誰叫得到</th></tr></thead><tbody><tr><td>個人</td><td><code>~/.claude/skills/&lt;名字&gt;/SKILL.md</code></td><td>你在這台電腦的每個資料夾都叫得到</td></tr><tr><td>專案</td><td>你開 Claude 的那個資料夾裡的 <code>.claude/skills/&lt;名字&gt;/SKILL.md</code></td><td>在這個資料夾工作時</td></tr><tr><td>子資料夾</td><td><code>&lt;子資料夾&gt;/.claude/skills/&lt;名字&gt;/SKILL.md</code></td><td><strong>一開始不會載入</strong>，見下面</td></tr><tr><td>plugin（外掛）</td><td><code>&lt;plugin&gt;/skills/&lt;名字&gt;/SKILL.md</code></td><td>裝了那個 plugin 就有</td></tr></tbody></table></div>
+<p>出處：<a href="https://code.claude.com/docs/en/skills" target="_blank" rel="noopener">官方 skills 說明</a>。<code>~</code> 是你的使用者資料夾（Mac 是「/Users/你的名字」，Windows 見「準備」那章）。表裡的「&lt;名字&gt;」「&lt;子資料夾&gt;」都要換成你自己的。</p>
+<p><strong>子資料夾那一列就是我們踩到的坑。</strong> 官方說：你開 Claude 的資料夾「底下」的 <code>.claude/skills/</code>，一開始不會載入，要等 Claude 第一次讀或改那個子資料夾裡的檔案才會出現；在那之前，<code>/</code> 選單裡看不到它們，也叫不出來。我們那 8 個剪片 skill 就是這樣漏掉的。最簡單的解法是<strong>直接從那個子資料夾開 Claude</strong>，它們就會出現在清單裡。官方也說可以在對話裡打 <code>/add-dir</code> 加上那個子資料夾的路徑，讓它先載入（要 Claude Code 2.1.257 版以上，這個做法我們沒測到）。</p>
+<h3>怎麼自己列出來看</h3>
+<ul><li><strong>最簡單</strong>：在 Claude Code 對話框打一個 <code>/</code>，官方說會跳出選單，列出現在叫得到的 skill（每個 skill 在選單上顯示的就是它的名字）。</li><li><strong>看資料夾</strong>（Mac，在終端機貼上）。先看個人的：</li></ul>
+<div class="code"><button class="cp">複製</button><pre>ls ~/.claude/skills</pre></div>
+<p>再看你平常開 Claude 的那個資料夾。剛打開終端機時，你是在自己的使用者資料夾，要先進到那個資料夾：打 <code>cd </code>（cd 後面有一個空格），把你平常開 Claude 的資料夾從 Finder 拖進終端機視窗，按 Enter。進去之後再貼：</p>
+<div class="code"><button class="cp">複製</button><pre>ls .claude/skills</pre></div>
+<ul><li><strong>怎麼確認成功</strong>：有放 skill 就會列出 skill 的資料夾名字。跳出「No such file or directory」時，先確認有沒有真的進到那個資料夾（<code>cd </code> 後面有沒有空格、拖進去之後有沒有按 Enter）；確定有進去還是這樣，才代表那個資料夾沒有放 skill。</li><li><strong><code>.claude</code> 在 Finder 裡看不到是正常的</strong>：點開頭的資料夾預設隱藏。在 Finder 按 <strong>Cmd＋Shift＋.（句號）</strong> 就會出現，再按一次藏起來。Windows 的位置是 <code>%USERPROFILE%\.claude\skills</code>，可以貼到檔案總管上面的網址列打開（這段我們沒測到）。</li></ul>
+<h3>我們這台：545 個檔，怎麼數成「大約 190 個能叫的」</h3>
+<p>我們用 Claude 把整台電腦的 <code>SKILL.md</code> 數一遍，一共 545 個檔。拆開來看：</p>
+<div class='tw'><table><thead><tr><th>放在哪</th><th>數量</th><th>算不算「裝好能叫的」</th></tr></thead><tbody><tr><td>從 claude.ai 同步下來的 plugin</td><td>168 個檔（去掉重複的 161 個）</td><td>算</td></tr><tr><td>從 claude.ai 同步下來的 skill</td><td>16</td><td>算</td></tr><tr><td>個人資料夾 <code>~/.claude/skills/</code></td><td>5</td><td>算</td></tr><tr><td>專案最外層的 <code>.claude/skills/</code></td><td>2</td><td>算</td></tr><tr><td>各部門資料夾裡的 <code>.claude/skills/</code></td><td>13</td><td>算，但<strong>只有在那個資料夾工作時</strong>（剪片那 8 個就在這裡）</td></tr><tr><td>官方 plugin 目錄</td><td>62</td><td>不一定：這是「可以裝的」目錄，不一定有開</td></tr><tr><td>plugin 垃圾桶</td><td>32</td><td>不算，已經刪了</td></tr><tr><td>排程任務</td><td>8</td><td>不算，那是排程不是 skill</td></tr><tr><td>下載來研究的別人的專案</td><td>191</td><td>不算，沒安裝</td></tr><tr><td>測試用的副本、打包要分享的副本、散在專案裡的重複檔</td><td>49</td><td>不算，是重複的</td></tr></tbody></table></div>
+<p><strong>算的那幾列加起來，再扣掉同名的重複，大約 190 個。</strong> 同一個 skill 常常有好幾份（我們有一個 skill 就有 3 份），所以要用名字去重複。</p>
+<h3>看清單時記住這 3 件事</h3>
+<ol><li><strong>在 <code>.trash</code>（垃圾桶）、排程、下載資料夾裡的不算</strong>：名字看起來像 skill，但叫不出來。</li><li><strong>同名的只算一個</strong>：你可能從不同地方裝了同一個。</li><li><strong>部門或子資料夾裡的，要在那個資料夾開 Claude 才叫得到</strong>：從外層開，它不會自己往下找。</li></ol></section><section class="page"><div class="head"><div class="num">05</div><div class="label">卡住了怎麼辦</div><h2>我們遇過的狀況</h2></div><div class='tw'><table><thead><tr><th>狀況</th><th>怎麼辦</th></tr></thead><tbody><tr><td>它列的清單比你記得的少</td><td>問第 2 句叫它整台電腦搜；或直接從放那批 skill 的子資料夾開 Claude</td></tr><tr><td>全電腦搜出幾千個</td><td>正常。補一句「只留我裝好、能叫的，下載來還沒裝的不要算」</td></tr><tr><td>它找到了，做事時卻沒照那個 skill</td><td>下一則訊息第一行寫「請用 ○○ 這個 skill 來做。」，或訊息最前面打 <code>/</code> 加名字</td></tr><tr><td>同一個名字出現好幾次</td><td>同一個 skill 裝在不同地方，叫名字時用哪一份都是同一個名字；不確定就問它「這幾份哪一份是現在會用到的？」</td></tr><tr><td>它說有個 skill，但你打 <code>/</code> 找不到</td><td>它可能是從子資料夾或下載資料夾找到的。照「②」的表看它在哪，從那個資料夾開 Claude 再試</td></tr><tr><td>換一台電腦問，結果不一樣</td><td>正常。每台電腦裝的不一樣，我們講的 190 個是我們其中一台</td></tr></tbody></table></div></section><section class="page"><div class="head"><div class="num">06</div><div class="label">安全</div><h2>下載來的 skill 先別叫</h2></div><ul><li><strong>沒裝過的不要因為「它找到了」就叫</strong>：全電腦搜會撈到你下載來研究、或別人打包給你的資料夾。skill 裡可以寫叫 Claude 跑的指令，來路不明的先別用。</li><li><strong>它要在你電腦跑指令時會先問你</strong>：第 2 句的搜尋只是讀檔案、列清單。看到它要刪檔案、安裝東西，就先按拒絕再問清楚。</li><li><strong>清單要分享給別人前先看一遍</strong>：skill 名字有時會帶出你的客戶名或個人資料。我們這份手冊裡放的清單，已經拿掉我們的客戶和個人用的 skill。</li></ul></section><section class="page"><div class="head"><div class="num">07</div><div class="label"></div><h2>出處</h2></div><ul><li><a href="https://code.claude.com/docs/en/skills" target="_blank" rel="noopener">Claude Code 官方：skills 說明</a>（skill 放在哪、子資料夾什麼時候載入、<code>/</code> 加名字直接叫、名字就是資料夾名）</li><li><a href="https://code.claude.com/docs/en/setup" target="_blank" rel="noopener">Claude Code 官方：安裝和系統需求</a>（要付費帳號、Windows 安裝指令）</li><li><a href="https://code.claude.com/docs/en/settings" target="_blank" rel="noopener">Claude Code 官方：設定檔</a>（Windows 上 <code>~/.claude</code> 的位置）</li><li>我們的實測：2026-11-30 在 Mac 上的 Claude Code 問三題（輪播、剪短影音、SEO 文章）並全電腦搜對答案；同一天另外測「追問整台電腦搜一次」；2026-11-23 測兩個設計 skill「沒點名 vs 點名」。</li></ul></section><p class="foot">卡在哪一步，直接回到貼文留言，我們一則一則回。<br>試了再說｜原文和出處都附在裡面，引用請標示出處</p></main><script>document.querySelectorAll('.cp').forEach(b=>b.onclick=()=>{const t=b.parentNode.querySelector('pre').innerText;
+const done=m=>{b.textContent=m;setTimeout(()=>b.textContent='複製',1500)};
+try{navigator.clipboard.writeText(t).then(()=>done('已複製'),()=>{sel(b);done('已選取，按複製')})}catch(e){sel(b);done('已選取，按複製')}});
+document.querySelectorAll('.page img').forEach(i=>i.onclick=()=>{const o=document.createElement('div');o.className='zoom';
+const z=document.createElement('img');z.src=i.src;z.alt=i.alt;o.append(z);o.onclick=()=>o.remove();document.body.append(o)});
+// 下載按鈕：直接打開 HTML 時照一般連結下載；claude.ai 網頁版改走它的 downloads 功能；
+// 被嵌在別的網站裡（例如 Notion 不允許框內下載）時，提示改點頁面上附的檔案
+let DL=null;if(window.claude&&claude.use)claude.use("downloads").then(d=>{DL=d},()=>{});
+document.querySelectorAll('a.dl').forEach(a=>a.onclick=e=>{if(!DL){if(window.top!==window){e.preventDefault();
+alert('這個頁面裡不能直接下載。請點頁面下方附的「'+a.getAttribute('download')+'」下載，或打開我們傳給你的 HTML 檔。')}return}e.preventDefault();
+fetch(a.href).then(r=>r.blob()).then(b=>DL.save({filename:a.getAttribute('download'),data:b})).catch(err=>{
+if(err&&err.code!=='declined')alert('這裡下載不了，請改用我們傳給你的檔案或 Notion 頁面')})});
+function sel(b){const r=document.createRange();r.selectNodeContents(b.parentNode.querySelector('pre'));const s=getSelection();s.removeAllRanges();s.addRange(r)}</script></body></html>
